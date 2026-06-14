@@ -18,24 +18,3 @@ jobs:
             - name: run tests
               run: npm test
 
-    deploy:
-        runs-on: ubuntu-latest
-        steps:
-            - name: print massage
-              if: ${{github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')}}
-
-            - name: check if this file exsits
-              run: |
-                    if [ -f "src/deploy.sh" ]; then
-                    echo "File exists."
-                    else
-                    echo "File does not exist."
-                    fi
-
-            - name: depecrated
-              depecrated: true
-              if "::warning:: this is a deprected step"
-            
-            - name: set API_KEY
-              run: echo "API_KEY=1234567" >> $GITHUB_ENV
-              if: ${{ github.event_name == 'workflow'}}
